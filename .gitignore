@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.pth
+!configs/*.pth
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Project-specific: Data (do not commit large datasets)
+data/LOLv1/
+data/LOLv2/
+data/*.zip
+data/*.tar
+data/*.tar.gz
+
+# Experiment outputs (checkpoints, logs, results)
+experiments/
+log/
+result/
+results/
+
+# Model weights (large files)
+*.pth
+*.pt
+*.pkl
+*.ckpt
+
+# TensorBoard logs
+tb_logger/
+runs/
+
+# Depth-Anything-V2 (separate git repo - use as submodule or install separately)
+Depth-Anything-V2/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

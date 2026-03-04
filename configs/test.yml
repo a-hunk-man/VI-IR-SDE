@@ -1,0 +1,35 @@
+name: refusion
+suffix: ~  # add suffix to saved images
+model: denoising
+distortion: derain
+gpu_ids: [0]
+
+sde:
+  max_sigma: 50
+  num_steps: 100
+  schedule: cosine # linear, cosine
+  eps: 0.005
+  
+degradation:
+  # for denoising
+  sigma: 25
+  noise_type: G # Gaussian noise: G
+
+
+datasets:
+    name: LOL
+    dataroot_GT: /root/autodl-tmp/afd/data/LOLv1/Test/target
+    dataroot_LQ: /root/autodl-tmp/afd/data/LOLv1/Test/input
+
+#### network structures
+network_G:
+  which_model_G: ConditionalNAFNetWithPrior
+  setting:
+    width: 64
+    enc_blk_nums: [1, 1, 1, 1]
+    middle_blk_num: 1
+    dec_blk_nums: [1, 1, 1, 1]
+
+#### path
+path:
+  pretrain_model_G: /root/autodl-tmp/VI-IR-SDE/experiments/configs/VI-IR-SDE-DualPrior-Fixed/models/25000_G.pth
